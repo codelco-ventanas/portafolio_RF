@@ -425,6 +425,29 @@ button,input,select,textarea,th,td{font-family:'Montserrat',sans-serif;letter-sp
   .info-card>*:not(h3){margin-left:16px;margin-right:16px}
   .meta-table{width:calc(100% - 32px)}
   .site-footer-inner{justify-content:center;text-align:center;font-size:10px}
+
+  /* Controles críticos: tipo arriba, nombre a todo el ancho, flecha siempre a la derecha */
+  .cc-header{display:grid;grid-template-columns:auto minmax(0,1fr) 18px;gap:9px 10px;padding:14px}
+  .cc-badge{grid-column:1;grid-row:1}
+  .cc-tipo-lbl{grid-column:2;grid-row:1;justify-self:start;max-width:100%;white-space:normal;line-height:1.35;font-size:9px}
+  .cc-nombre{grid-column:1/3;grid-row:2;min-width:0;overflow-wrap:anywhere}
+  .cc-chevron{grid-column:3;grid-row:1/3;align-self:center}
+  .cc-body{padding:0 14px 16px}
+  .cc-section li,.cc-section p,.info-card li,.info-card p,.oc-card{overflow-wrap:anywhere}
+
+  /* Estándar de desempeño: cada requisito como ficha, sin columnas cortadas */
+  .estandar-table,.estandar-table tbody,.estandar-table tr,.estandar-table td{display:block;width:100%}
+  .estandar-table thead{display:none}
+  .cc-section-title.estand{margin-bottom:0}
+  .estandar-table tr{position:relative;padding:13px 14px 13px 46px;border-bottom:1px solid var(--gris-borde)}
+  .estandar-table tr:last-child{border-bottom:none}
+  .estandar-table tbody td{padding:0 0 9px;border:none;background:none;text-align:left!important;font-size:13px!important;line-height:1.55;color:var(--texto)!important;overflow-wrap:anywhere}
+  .estandar-table tbody td:last-child{padding-bottom:0}
+  .estandar-table tbody td:first-child{position:absolute;left:0;top:12px;width:46px;padding:0;text-align:center!important;color:var(--naranja)!important}
+  .estandar-table td:nth-child(n+2)::before{display:block;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-suave);margin-bottom:2px}
+  .estandar-table td:nth-child(2)::before{content:'Requisito'}
+  .estandar-table td:nth-child(3)::before{content:'Evidencia'}
+  .estandar-table td:nth-child(4)::before{content:'Monitoreo'}
 }
 @media(max-width:560px){
   .header-grc{display:none}
