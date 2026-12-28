@@ -30,8 +30,8 @@
   --sombra:0 2px 10px rgba(23,35,46,.06);
   --sombra-md:0 8px 24px rgba(23,35,46,.10);
   --radio:16px;
-  --h-top:74px;
-  --ancho:1180px;
+  --h-top:65px;
+  --ancho:1240px;
   font-family:'Montserrat',sans-serif;
 }
 body{background:var(--gris-fondo);min-height:100vh;color:var(--texto);font-family:'Montserrat',sans-serif}
@@ -71,25 +71,26 @@ button,input,select,textarea,th,td{font-family:'Montserrat',sans-serif;letter-sp
 
 /* ── SIDEBAR ── */
 .sidebar{
-  width:234px;flex-shrink:0;
+  width:300px;flex-shrink:0;display:flex;flex-direction:column;
   background:linear-gradient(180deg,var(--azul-oscuro) 0%,var(--azul-oscuro-2) 100%);
-  border-radius:22px;margin:18px 0 28px;padding:18px 10px;
-  position:sticky;top:calc(var(--h-top) + 18px);
-  height:calc(100vh - var(--h-top) - 40px);overflow-y:auto;
+  border-radius:22px;margin:8px 0 14px;padding:14px 10px 10px;
+  position:sticky;top:calc(var(--h-top) + 8px);
+  height:calc(100vh - var(--h-top) - 22px);max-height:800px;overflow-y:auto;
   box-shadow:0 12px 32px rgba(23,35,46,.20)
 }
 .sidebar::-webkit-scrollbar{width:6px}
 .sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
 .sidebar-title{
   font-size:9.5px;font-weight:700;color:rgba(255,255,255,.42);
-  letter-spacing:.09em;text-transform:uppercase;padding:0 12px 12px
+  letter-spacing:.09em;text-transform:uppercase;padding:0 12px 8px;flex-shrink:0
 }
 .rf-btn{
   display:flex;align-items:center;gap:10px;width:100%;
-  padding:9px 10px;border:none;background:none;cursor:pointer;
-  color:rgba(255,255,255,.70);text-align:left;font-family:inherit;
-  font-size:12px;font-weight:500;line-height:1.3;
-  border-radius:13px;margin-bottom:2px;transition:background .18s,color .18s
+  flex:1 1 0;min-height:19px;max-height:40px;
+  padding:0 10px;border:none;background:none;cursor:pointer;
+  color:rgba(255,255,255,.78);text-align:left;font-family:inherit;
+  font-size:11.5px;font-weight:500;line-height:1.2;white-space:nowrap;letter-spacing:-.01em;
+  border-radius:12px;transition:background .18s,color .18s
 }
 .rf-btn:hover{background:rgba(255,255,255,.09);color:#fff}
 .rf-btn.active{
@@ -98,13 +99,41 @@ button,input,select,textarea,th,td{font-family:'Montserrat',sans-serif;letter-sp
 }
 .rf-btn .rf-num{
   font-size:9.5px;font-weight:700;background:rgba(255,255,255,.14);
-  border-radius:7px;padding:4px 6px;flex-shrink:0;
+  border-radius:7px;padding:3px 6px;flex-shrink:0;
   min-width:36px;text-align:center;font-family:inherit;letter-spacing:.02em
 }
 .rf-btn.active .rf-num{background:linear-gradient(135deg,var(--naranja),var(--naranja-2));color:#fff}
 
+/* ── REGRESAR AL PORTAL (mismo botón de las demás páginas del portal) ── */
+.portal-btn{
+  display:flex;align-items:center;gap:11px;flex-shrink:0;
+  margin-top:auto;padding:8px 12px;border-radius:14px;
+  background:rgba(255,255,255,.09);color:#fff;text-decoration:none;
+  font-size:12px;font-weight:700;line-height:1.2;transition:background .18s
+}
+.portal-btn:hover{background:rgba(255,255,255,.18)}
+.portal-btn:focus-visible,.portal-pill:focus-visible{outline:3px solid var(--amarillo);outline-offset:1px}
+.portal-btn svg,.portal-pill svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.portal-btn small{display:block;font-size:9.5px;font-weight:500;color:rgba(255,255,255,.62);margin-top:1px}
+.sidebar .rf-btn:last-of-type{margin-bottom:8px}
+.portal-pill{display:none}
+/* Pantallas bajas: mismo menú, más compacto */
+@media(max-height:680px) and (min-width:901px){
+  .sidebar{margin:6px 0 8px;padding:10px 8px 8px;top:calc(var(--h-top) + 6px);height:calc(100vh - var(--h-top) - 14px);border-radius:18px}
+  .sidebar-title{padding-bottom:5px}
+  .rf-btn{border-radius:9px}
+  .rf-btn .rf-num{padding:2px 6px;border-radius:6px}
+}
+@media(max-height:560px) and (min-width:901px){
+  .rf-btn{font-size:11px}
+  .rf-btn .rf-num{font-size:9px;padding:1px 6px}
+  .portal-btn{padding:6px 12px}
+  .portal-btn small{display:none}
+  .sidebar .rf-btn:last-of-type{margin-bottom:5px}
+}
+
 /* ── MAIN CONTENT ── */
-.main{flex:1;padding:22px 0 48px 26px;min-width:0}
+.main{flex:1;padding:18px 0 0 26px;min-width:0;display:flex;flex-direction:column}
 
 /* ── ENCABEZADO DE RF ── */
 .rf-header{
@@ -385,7 +414,7 @@ button,input,select,textarea,th,td{font-family:'Montserrat',sans-serif;letter-sp
 .pdf-action-btn:disabled{opacity:.4;cursor:default;box-shadow:none}
 
 /* ── PIE DE PÁGINA ── */
-.site-footer{border-top:1px solid var(--gris-borde);background:#fff;margin-top:8px}
+.site-footer{border-top:1px solid var(--gris-borde);margin-top:auto}
 .site-footer-inner{
   max-width:var(--ancho);margin:0 auto;padding:18px 20px;
   display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
@@ -395,18 +424,25 @@ button,input,select,textarea,th,td{font-family:'Montserrat',sans-serif;letter-sp
 
 /* ── RESPONSIVE ── */
 @media(max-width:900px){
-  .sidebar{display:none;position:fixed;top:0;left:0;width:264px;height:100vh;z-index:500;padding-top:78px;border-radius:0;margin:0}
-  .sidebar.open{display:block}
+  .sidebar{display:none;position:fixed;top:0;left:0;width:min(304px,94vw);height:100vh;height:100dvh;max-height:none;z-index:500;padding:16px 10px 12px;border-radius:0 22px 22px 0;margin:0}
+  .sidebar.open{display:flex}
+  .rf-btn{min-height:24px}
+  .portal-pill{
+    display:inline-flex;align-items:center;gap:8px;position:fixed;left:12px;bottom:12px;z-index:150;
+    background:var(--azul-oscuro);color:#fff;text-decoration:none;font-size:11.5px;font-weight:700;
+    padding:11px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(23,35,46,.32)
+  }
+  .site-footer{padding-bottom:58px}
   .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(23,35,46,.55);z-index:490}
   .sidebar-overlay.open{display:block}
   .hamburger{display:flex}
-  .main{padding:18px 0 44px}
+  .main{padding:18px 0 0}
   .layout{padding:0 16px}
 }
 @media(max-width:680px){
   .bowtie-scroll-hint{display:block}
   .layout{padding:0 12px}
-  .main{padding:14px 0 40px}
+  .main{padding:14px 0 0}
   .header-inner{gap:11px;padding:10px 14px}
   .header-logo{height:26px}
   .header-grc{height:24px}
@@ -483,6 +519,7 @@ button,input,select,textarea,th,td{font-family:'Montserrat',sans-serif;letter-sp
 </header>
 
 <div class="sidebar-overlay" id="overlay"></div>
+<a class="portal-pill" href="https://codelco-ventanas.github.io/Portal_SSO/" aria-label="Regresar al Portal de Seguridad, Salud y Bienestar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Regresar al Portal</a>
 
 <div class="layout">
   <!-- SIDEBAR -->
@@ -542,6 +579,7 @@ button,input,select,textarea,th,td{font-family:'Montserrat',sans-serif;letter-sp
     <button class="rf-btn" data-rf="RF31">
       <span class="rf-num">RF31</span>Incendio Equipos Mineros
     </button>
+    <a class="portal-btn" href="https://codelco-ventanas.github.io/Portal_SSO/" aria-label="Regresar al Portal de Seguridad, Salud y Bienestar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Regresar al Portal<small>Seguridad, Salud y Bienestar</small></span></a>
   </nav>
 
   <!-- MAIN -->
@@ -1482,7 +1520,13 @@ button,input,select,textarea,th,td{font-family:'Montserrat',sans-serif;letter-sp
             <div class="cc-section" style="margin-top:12px"><div class="cc-section-title estand" style="background:linear-gradient(90deg,#1D2A32,#2A3B47);color:#fff;padding:9px 14px;border-radius:12px 12px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;display:block">Estándar de Desempeño (Dueño/a de Control)</div><table class="estandar-table" style="margin-top:0;border-radius:0 0 12px 12px"><thead><tr><th style="width:32px;text-align:center">N°</th><th>Requisito</th><th>Evidencia</th><th style="width:80px;text-align:center">Monitoreo</th></tr></thead><tbody><tr><td>1</td><td>Plan de entrenamiento con requisitos mínimos para respuesta inmediata</td><td>Plan de Entrenamiento para la respuesta inmediata del operador ante incendio en equipo minero, que considere al menos las siguientes acciones:<ul style="margin:4px 0 0;padding-left:16px"><li>Detención inmediata del equipo.</li><li>Aplicación de sistema de frenado y parqueo.</li><li>Corte de chapa.</li><li>Activación de sistema de supresión.</li><li>Evacuación del equipo.</li></ul>Se debe tener un sistema que respalde los registros de plan de entrenamiento.</td><td style="text-align:center;color:var(--texto-suave);font-size:11px">Trimestral</td></tr><tr><td>3</td><td>Disponibilidad y uso efectivo de EPP ignífugo</td><td>Disponer de ropa ignífuga certificada (clase 2) para operar equipos mineros e industriales. Además debe portar balaclava ignífuga.</td><td style="text-align:center;color:var(--texto-suave);font-size:11px">Trimestral</td></tr><tr><td>4</td><td>Simulacros ante un Incendio en Equipos Mineros e Industriales</td><td>Plan de Simulacros ejecutados con foco en incendio en equipos mineros e industriales ejecutados en todos los turnos de la operación.</td><td style="text-align:center;color:var(--texto-suave);font-size:11px">Semestral</td></tr><tr><td>5</td><td>Mantas ignífugas</td><td>Mantas ignífugas instaladas en el equipo (turbo, ductos de escape y bajo cabina) y con stock disponible para recambio.</td><td style="text-align:center;color:var(--texto-suave);font-size:11px">Trimestral</td></tr><tr><td>6</td><td>Diseño y definición de vías de evacuación del equipo</td><td>Documento del fabricante o estándar interno que identifique rutas de escape, accesos, plataformas, escaleras y salidas de emergencia.</td><td style="text-align:center;color:var(--texto-suave);font-size:11px">Anual</td></tr><tr><td>7</td><td>Inspección y/o operatividad de vías de evacuación</td><td>Registros de inspección y mantención que verifiquen que las vías están despejadas, señalizadas y estructuralmente íntegras.</td><td style="text-align:center;color:var(--texto-suave);font-size:11px">Bimestral</td></tr><tr><td>8</td><td>Plan de Emergencia Específico para Incendios</td><td>Solicitar el plan de emergencia del área y verificar su actualización, incluyendo roles, protocolos de comunicación y actuación ante emergencias.</td><td style="text-align:center;color:var(--texto-suave);font-size:11px">Anual</td></tr><tr><td>9</td><td>Brigada de Emergencia Entrenada</td><td>Solicitar los registros de entrenamiento de los integrantes de la brigada.</td><td style="text-align:center;color:var(--texto-suave);font-size:11px">Semestral</td></tr><tr><td>10</td><td>Equipamiento de Brigada y Rescate Operativo</td><td>Solicitar registros de inspección mensual de los equipos de la brigada (trajes, herramientas, carro bomba).</td><td style="text-align:center;color:var(--texto-suave);font-size:11px">Semestral</td></tr></tbody></table></div></div></div></div><div id="rf31-oc" class="tab-panel"><div class="oc-grid">
           <div class="oc-card"><div class="oc-card-head"><span class="oc-badge ">CP1</span><span class="oc-card-name">Estado Operativo de Neumáticos (Inspección Pre-Uso)</span></div><p>Los neumáticos de equipos mineros deben ser inspeccionados antes de comenzar a operar, para identificar condiciones que puedan generar sobrecalentamiento o ignición, incluyendo cuerpos extraños incrustados, elementos de madera en el interior, irregularidades en la banda de rodado y cualquier otra condición subestándar derivada del proceso de diseño, operación o mantenimiento.</p><ul class="oc-sublista" style="margin:6px 0 0 0;padding:0;list-style:none"><li data-letter="a" style="padding:3px 0 3px 18px;position:relative;font-size:12px;font-family:'Montserrat',sans-serif"><span style="position:absolute;left:0;font-weight:700;color:#E35205">a.</span>El operador tan pronto como reciba el equipo asignado, debe realizar la inspección visual de los neumáticos como parte del chequeo pre-uso, verificando ausencia de piedras incrustadas, maderas, cortes, deformaciones o irregularidades visibles en la banda de rodado y flancos, y reportar de inmediato cualquier condición subestándar detectada antes de iniciar la operación.</li><li data-letter="b" style="padding:3px 0 3px 18px;position:relative;font-size:12px;font-family:'Montserrat',sans-serif"><span style="position:absolute;left:0;font-weight:700;color:#E35205">b.</span>El equipo de mantenimiento debe asegurar que los neumáticos instalados corresponden al diseño establecido para el equipo y las condiciones del entorno operacional, que el armado fue ejecutado conforme a los criterios del fabricante, y que los sensores de presión y temperatura están operativos.</li></ul></div>
         </div></div></div>
-  </main>
+  <footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>SIGO-G-003 · Portafolio Riesgos de Fatalidad</span>
+    <span>2026 © <b>CODELCO CHILE</b> · Todos los derechos reservados</span>
+  </div>
+</footer>
+</main>
 </div>
 
 <script>
@@ -3509,11 +3553,5 @@ window.PFBT=PFBT;
 })();
 
 </script>
-<footer class="site-footer">
-  <div class="site-footer-inner">
-    <span>SIGO-G-003 · Portafolio Riesgos de Fatalidad</span>
-    <span>2026 © <b>CODELCO CHILE</b> · Todos los derechos reservados</span>
-  </div>
-</footer>
 </body>
 </html>
